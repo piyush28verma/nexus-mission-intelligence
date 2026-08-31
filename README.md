@@ -1,36 +1,144 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🚀 NEXUS — Mission Intelligence Platform
 
-## Getting Started
+> **From Data Chaos to Mission Intelligence**  
+> AI-powered space operations platform transforming raw space data into actionable insights.
 
-First, run the development server:
+**IBM AI Builders Challenge — August 2026 · Advance Space Exploration with AI**
+
+---
+
+## Overview
+
+NEXUS is a unified, AI-powered space mission intelligence platform that synthesizes data from NASA, NOAA, JPL, and ESA into actionable mission intelligence. It demonstrates how AI can transform space exploration from data-heavy to insight-driven systems.
+
+### The Problem
+
+Space operations face data overload: astronauts and mission controllers must simultaneously monitor dozens of disconnected data streams — real-time weather, satellite telemetry, NEO tracking, solar radiation, space weather — each siloed in its own system. This fragmentation creates dangerous blind spots and slows decision-making.
+
+### The Solution
+
+NEXUS provides six integrated AI-powered mission modules:
+
+| Module | Description |
+|---|---|
+| **Mission Intelligence Dashboard** | Real-time space weather (Kp, solar wind, Bz), NEO tracking, and AI mission briefings |
+| **Spacecraft Telemetry Monitor** | Live telemetry simulation with z-score anomaly detection and risk scoring |
+| **Asteroid Risk Center** | Orbital visualization, Torino/Palermo risk scoring, and AI threat briefings |
+| **AI Operations Center** | Mission window advisor (go/no-go), risk scorecard, and conversational AI assistant |
+| **Discovery Agents Observatory** | Multi-agent autonomous scanning for exoplanets, black holes, and galaxies |
+| **Mission Control Classroom** | Role-based decision simulation with historical scenarios and AI evaluation |
+
+## Tech Stack
+
+| Layer | Technology |
+|---|---|
+| Frontend | Next.js 16, React 19, TypeScript |
+| Styling | Tailwind CSS v4 |
+| Charts/Viz | SVG-based sparklines, orbit diagrams, sky maps |
+| Animation | Framer Motion |
+| AI/LLM | IBM Granite via watsonx.ai |
+| Data Sources | NASA APIs, NOAA SWPC, JPL, EONET |
+| State | TanStack React Query, Zustand |
+| Icons | Lucide React |
+
+## AI Integration
+
+All AI features are powered by **IBM Granite** on **watsonx.ai**:
+
+- **Mission Briefings** — Structured daily briefings from multi-source space data
+- **Anomaly Detection** — Z-score statistical analysis with AI explanation
+- **Risk Assessment** — GO/NO-GO/CONDITIONAL mission assessments
+- **AI Chat Assistant** — Multi-turn conversational AI for mission queries
+- **Threat Analysis** — Natural-language asteroid risk briefings
+- **Decision Evaluation** — AI-powered assessment of student decisions in Classroom
+
+## How IBM Bob Was Used
+
+IBM Bob served as the **primary AI-assisted development environment** throughout the project:
+
+- **Architecture Design** — Decomposed the complex challenge into 6 modular mission modules
+- **Code Generation** — Built React components, API routes, and TypeScript interfaces
+- **Debugging** — Resolved Tailwind CSS v4 compatibility, Next.js App Router issues
+- **AI Prompt Engineering** — Designed domain-specific prompts for IBM Granite
+- **Documentation** — Generated project documentation and submission materials
+
+## Quick Start
+
+### Prerequisites
+- Node.js 18+
+- npm
+
+### Installation
+
+```bash
+cd mainappibm
+npm install
+```
+
+### Setup Environment
+
+```bash
+cp .env.local.example .env.local
+# Edit .env.local with your API keys (demo mode works without keys)
+```
+
+### Run Development Server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Demo Mode
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Set `DEMO_MODE=true` in `.env.local` (default) to run the entire application with pre-generated demo data — no API keys needed.
 
-## Learn More
+## Project Structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+mainappibm/
+├── src/
+│   ├── app/
+│   │   ├── page.tsx              # Landing page
+│   │   ├── layout.tsx            # Root layout (sidebar + status bar)
+│   │   ├── globals.css           # Space theme design system
+│   │   ├── dashboard/page.tsx    # Mission Intelligence Dashboard
+│   │   ├── telemetry/page.tsx    # Spacecraft Telemetry Monitor
+│   │   ├── asteroids/page.tsx    # Asteroid Risk Center
+│   │   ├── operations/page.tsx   # AI Operations Center
+│   │   ├── discovery/page.tsx    # Discovery Agents Observatory
+│   │   └── classroom/page.tsx    # Mission Control Classroom
+│   └── components/
+│       ├── layout/               # Sidebar, StatusBar, Providers
+│       └── ui/                   # Card, Badge (shared components)
+├── .env.local.example            # Environment template
+├── package.json
+└── README.md
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Data Sources
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Source | Purpose |
+|---|---|
+| NOAA SWPC | Kp index, solar wind, G/R/S scales |
+| NASA NeoWs | Near-Earth object tracking |
+| NASA DONKI | Solar flares, CMEs |
+| JPL SBDB/Sentry | Asteroid orbit data, impact risk |
+| EONET | Natural events |
 
-## Deploy on Vercel
+## Challenge Alignment
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+NEXUS directly addresses the challenge themes:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- ✅ **AI-powered mission planning assistants** — Mission Window Advisor with go/no-go recommendations
+- ✅ **Predictive spacecraft monitoring** — Real-time telemetry with anomaly detection
+- ✅ **Space debris tracking** — Asteroid Risk Center with orbital visualization
+- ✅ **Translating complex data into insights** — AI briefings from raw NOAA/NASA data
+- ✅ **AI supporting research and discovery** — Multi-agent autonomous discovery system
+- ✅ **Space education and public engagement** — Mission Control Classroom with role-based scenarios
+- ✅ **Decision-support systems** — Risk scorecards and AI chat assistant
+
+## License
+
+MIT
